@@ -7,6 +7,10 @@
    - show the logged-in user's name + points balance in the sidebar footer
    - wire the language toggle
    - wire the sidebar/profile "Log out" buttons
+   - wire the mobile nav drawer (menu button opens the sidebar as an
+     off-canvas panel; backdrop / close button / Escape / any nav link
+     closes it) — below 980px the sidebar isn't in-flow, so this is the
+     only way to reach the 7 destinations not on the 5-item tab bar
 
    Note: this runs on DOMContentLoaded, same as every other script on the
    page (interactions.js included) — the auth redirect below happens after
@@ -55,11 +59,41 @@
     });
   }
 
+  function wireMobileDrawer() {
+    const sidebar = document.querySelector(".sidebar");
+    const backdrop = document.getElementById("sidebar-backdrop");
+    const openBtn = document.getElementById("menu-toggle");
+    const closeBtn = document.getElementById("sidebar-close");
+    if (!sidebar || !backdrop || !openBtn) return;
+
+    function openDrawer() {
+      sidebar.classList.add("open");
+      backdrop.classList.add("open");
+      openBtn.setAttribute("aria-expanded", "true");
+    }
+    function closeDrawer() {
+      sidebar.classList.remove("open");
+      backdrop.classList.remove("open");
+      openBtn.setAttribute("aria-expanded", "false");
+    }
+
+    openBtn.addEventListener("click", openDrawer);
+    if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+    // Navigating via a drawer link unloads the page anyway, but close it
+    // first so a bfcache/back-navigation doesn't restore it mid-open.
+    sidebar.querySelectorAll(".nav-link, .back-to-site").forEach(link => {
+      link.addEventListener("click", closeDrawer);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     if (typeof requireAuth === "function" && requireAuth()) return; // redirecting to login.html
     highlightActiveNav();
     fillUserInfo();
     wireLangToggle();
     wireLogoutButtons();
+    wireMobileDrawer();
   });
 })();

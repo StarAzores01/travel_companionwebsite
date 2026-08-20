@@ -14,6 +14,10 @@
 <div class="app-shell">
 
   <aside class="sidebar">
+    <button class="sidebar-close" id="sidebar-close" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg></button>
     <a class="brand" href="dashboard.html">
       <div class="brand-mark">J</div>
       <div>
@@ -110,9 +114,15 @@
       <a class="back-to-site" href="../index.html">← Back to jacliner.com</a>
     </div>
   </aside>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
   <div class="main">
     <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg></button>
       <h1>Notifications</h1>
       <div class="lang-toggle" aria-label="Language toggle">
         <button class="active">EN</button>

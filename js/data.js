@@ -94,6 +94,10 @@ const DB = {
     { name: "Terrazza Inn Lucena", loc: "5 min from Grand Central Terminal", price: "₱1,800/night", rating: 4.4 },
     { name: "Batangas Bay Hotel", loc: "Near Batangas Port", price: "₱2,300/night", rating: 4.2 },
     { name: "Calamba Garden Suites", loc: "10 min from terminal", price: "₱1,450/night", rating: 4.0 },
+    // Real listings from pipeline/ (OpenStreetMap, ODbL) — no fabricated
+    // price/rating, since OSM doesn't reliably tag either for lodging.
+    { name: "RAYLux Hotel", loc: "Lucena, Quezon", price: null, rating: null, source: "osm", sourceUrl: "https://www.openstreetmap.org/node/13960806877" },
+    { name: "Hotel Oliva 88", loc: "Calamba, Laguna", price: null, rating: null, source: "osm", sourceUrl: "https://www.openstreetmap.org/node/4778056921" },
   ],
 
   terminals: [
@@ -122,11 +126,16 @@ const DB = {
   ],
 
   // Local activities + dining near the passenger's upcoming destination.
-  // Surfaced on the dashboard; swap for a real places API later.
+  // The two Activity entries are real, sourced from pipeline/ (OpenStreetMap
+  // POI data, ODbL, enriched with a Wikidata-matched Wikipedia description,
+  // CC BY-SA) — source/sourceUrl are what dashboard.html's attribution
+  // credit links to. The two Dining entries are still editorial/curated —
+  // the pipeline doesn't query restaurant data at all, so there was
+  // nothing real to source these from yet.
   activities: [
-    { name: "Pansol Hot Spring Resorts", type: "Activity", loc: "Calamba, Laguna", desc: "Private hot spring pools, a short tricycle ride from the terminal." },
+    { name: "Pagsanjan Falls", type: "Activity", loc: "Cavinti, Laguna", desc: "One of the Philippines' most famous waterfalls — reached by a dramatic boat ride through the gorge.", source: "osm+wikipedia", sourceUrl: "https://en.wikipedia.org/wiki/Pagsanjan_Falls" },
     { name: "Kamayan sa Palaisdaan", type: "Dining", loc: "Lucena, Quezon", desc: "Open-air seafood dining over fish ponds — a Quezon classic." },
-    { name: "Mount Makiling Trailhead", type: "Activity", loc: "Los Baños, Laguna", desc: "Short forest trail with a view deck, 20 min from Calamba terminal." },
+    { name: "National Arts Center", type: "Activity", loc: "Mount Makiling, Los Baños, Laguna", desc: "Arts complex and residency campus on the slopes of Mount Makiling.", source: "osm+wikipedia", sourceUrl: "https://en.wikipedia.org/wiki/National_Arts_Center" },
     { name: "Buddy's Lucena", type: "Dining", loc: "Lucena, Quezon", desc: "All-day Filipino comfort food, a local favorite since the '80s." },
   ],
 

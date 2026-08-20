@@ -69,6 +69,15 @@
 }
 .sidebar-logout:hover{ color:var(--white); }
 
+/* ------------------------- MOBILE NAV DRAWER -------------------------
+   Below 980px the sidebar becomes an off-canvas drawer instead of just
+   vanishing — .menu-btn (topbar) opens it, .sidebar-close / the backdrop
+   / Escape close it. Hidden entirely on desktop, where the sidebar is
+   always visible in-flow. */
+.menu-btn{ display:none; }
+.sidebar-close{ display:none; }
+.sidebar-backdrop{ display:none; }
+
 /* ------------------------- MAIN COLUMN ------------------------- */
 .main{ min-width:0; }
 .topbar{
@@ -102,7 +111,30 @@
 /* ============================ RESPONSIVE ============================ */
 @media (max-width: 980px){
   .app-shell{ grid-template-columns:1fr; }
-  .sidebar{ display:none; }
+
+  /* Sidebar: off-canvas drawer instead of display:none, so the full nav
+     (all 12 destinations — the 5-item tabbar below only covers the most
+     common ones) is still reachable, just tucked behind a menu button. */
+  .sidebar{
+    position:fixed; top:0; left:0; height:100vh; width:min(280px, 82vw);
+    transform:translateX(-100%); transition:transform .25s ease;
+    z-index:50; box-shadow:0 0 40px rgba(0,0,0,.35);
+  }
+  .sidebar.open{ transform:translateX(0); }
+  .sidebar-close{
+    display:flex; position:absolute; top:20px; right:16px;
+    width:32px; height:32px; border-radius:50%; border:0;
+    background:rgba(255,255,255,.08); color:var(--white);
+    align-items:center; justify-content:center; cursor:pointer;
+  }
+  .sidebar-close svg{ width:16px; height:16px; stroke:currentColor; display:block; }
+  .sidebar-backdrop{
+    display:block; position:fixed; inset:0; background:rgba(0,0,0,.5);
+    z-index:40; opacity:0; pointer-events:none; transition:opacity .25s ease;
+  }
+  .sidebar-backdrop.open{ opacity:1; pointer-events:auto; }
+  .menu-btn{ display:flex; }
+
   .grid-2,.grid-3,.grid-quick{ grid-template-columns:1fr 1fr; }
   .view{ padding:18px 16px 90px; }
 

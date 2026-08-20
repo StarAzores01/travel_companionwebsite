@@ -46,6 +46,8 @@ Cards are `.photo-card` thumbnails, 120px tall, in a 3-column grid — suggest
 | `terrazza-inn-lucena.jpg` | Small hotel/inn exterior, tropical Philippine setting | Terrazza Inn Lucena |
 | `batangas-bay-hotel.jpg` | Hotel exterior near a bay or port | Batangas Bay Hotel |
 | `calamba-garden-suites.jpg` | Garden-style hotel/suites exterior | Calamba Garden Suites |
+| `raylux-hotel-lucena.jpg` | Real listing (OSM) — hotel exterior, Lucena, Quezon | RAYLux Hotel |
+| `hotel-oliva-88-calamba.jpg` | Real listing (OSM) — hotel exterior, Calamba, Laguna | Hotel Oliva 88 |
 
 ## Terminals — `pages/terminals.html`
 
@@ -64,8 +66,9 @@ Cards are `.photo-card` thumbnails, 120px tall, in a 2-column grid — suggest
 ## Not yet covered
 
 The dashboard's "Local Activities & Dining" widget (`pages/dashboard.html`)
-also represents real places (Pansol hot springs, Kamayan sa Palaisdaan,
-Mt. Makiling, Buddy's Lucena) but renders as text rows inside a single card,
-not individual photo cards — it wasn't in scope for this pass. If you want
+also represents real places (Pagsanjan Falls and National Arts Center are
+real, pipeline-sourced; Kamayan sa Palaisdaan and Buddy's Lucena are still
+editorial/curated) but renders as text rows inside a single card, not
+individual photo cards — it wasn't in scope for this pass. If you want
 thumbnails there too, that widget would need a small layout change first
 (each row would need its own image slot).

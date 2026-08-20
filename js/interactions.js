@@ -59,6 +59,7 @@
           <strong style="font-size:13.5px;">${a.name}</strong>
           <div style="font-size:12px;color:var(--text-muted);">${a.loc}</div>
           <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${a.desc}</div>
+          ${a.sourceUrl ? `<a href="${a.sourceUrl}" target="_blank" rel="noopener" style="font-size:11px;color:var(--text-muted);text-decoration:underline;">Source: Wikipedia</a>` : ""}
         </div>
         <span class="pill ok">${a.type}</span>
       </div>
@@ -162,6 +163,20 @@
   }
 
   /* ---- Signup: validate, create the account, log in, redirect ---- */
+  /* ---- Login/Signup: show/hide password toggle ---- */
+  function wirePasswordToggles() {
+    document.querySelectorAll(".password-toggle").forEach(btn => {
+      const input = btn.closest(".password-wrap").querySelector("input");
+      if (!input) return;
+      btn.addEventListener("click", () => {
+        const showing = input.type === "text";
+        input.type = showing ? "password" : "text";
+        btn.classList.toggle("showing", !showing);
+        btn.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+      });
+    });
+  }
+
   function wireSignupForm() {
     const form = document.getElementById("signup-form");
     if (!form) return;
@@ -225,6 +240,7 @@
     wirePadalaForm();
     wireLoginForm();
     wireForgotPassword();
+    wirePasswordToggles();
     wireSignupForm();
   });
 })();
