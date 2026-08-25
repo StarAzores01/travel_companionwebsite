@@ -33,32 +33,19 @@
 
 /* ============================ CARDS ============================ */
 .card{
-<<<<<<< HEAD
   background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md);
-=======
-  background:var(--white); border:1px solid var(--line); border-radius:var(--radius-md);
->>>>>>> origin/mica
   padding:20px; box-shadow:var(--shadow-card);
 }
 .card h3, .photo-card .body h3{ font-size:15px; font-weight:700; font-family:var(--font-body); margin-bottom:12px; }
 
 .quick-action{
   display:flex; flex-direction:column; gap:10px; align-items:flex-start;
-<<<<<<< HEAD
   background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md);
-=======
-  background:var(--white); border:1px solid var(--line); border-radius:var(--radius-md);
->>>>>>> origin/mica
   padding:16px; transition:transform .15s ease, box-shadow .15s ease;
 }
 .quick-action:hover{ transform:translateY(-2px); box-shadow:var(--shadow-card); }
 .quick-action .qa-ic{
-<<<<<<< HEAD
   width:36px; height:36px; border-radius:9px; background:var(--bg);
-=======
-  width:36px; height:36px; border-radius:9px; background:var(--paper);
-  display:flex; align-items:center; justify-content:center;
->>>>>>> origin/mica
 }
 .quick-action .qa-ic svg{ width:18px; height:18px; stroke:currentColor; display:block; }
 .quick-action span.label{ font-weight:600; font-size:13.5px; }
@@ -87,12 +74,7 @@
 /* ============================ TICKET / QR ============================ */
 .ticket{
   display:grid; grid-template-columns:1fr auto; gap:20px; align-items:center;
-<<<<<<< HEAD
   background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md);
-=======
-  background:var(--white); border:1px solid var(--line); border-radius:var(--radius-md);
-  padding:18px; position:relative; overflow:hidden;
->>>>>>> origin/mica
 }
 .ticket::before{
   content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background:var(--red);
@@ -129,11 +111,7 @@
 }
 
 /* ============================ TERMINAL / ACCOM CARD ============================ */
-<<<<<<< HEAD
 .photo-card{ border-radius:var(--radius-md); overflow:hidden; border:1px solid var(--line); background:var(--surface); }
-=======
-.photo-card{ border-radius:var(--radius-md); overflow:hidden; border:1px solid var(--line); background:var(--white); }
->>>>>>> origin/mica
 .photo-card .thumb{
   width:100%; height:120px; display:block; object-fit:cover;
   background:linear-gradient(135deg,#EFE7D5,#DCC9A3); /* shows while the real photo loads / if it 404s */
@@ -146,7 +124,6 @@
 .empty{ text-align:center; padding:50px 20px; color:var(--text-muted); }
 .empty .ic{ margin-bottom:10px; }
 .empty .ic svg{ width:34px; height:34px; stroke:currentColor; display:block; margin:0 auto; }
-<<<<<<< HEAD
 .empty h3{ color:var(--ink); margin-bottom:6px; }
 
 /* ============================ BUS SEARCH (tickets.html) ============================ */
@@ -202,21 +179,13 @@
   .bus-result-action{ margin-left:0; justify-content:space-between; }
   .bus-result-details span:not(:last-child)::after{ margin-left:10px; }
 }
-=======
-.empty h3{ color:var(--black); margin-bottom:6px; }
->>>>>>> origin/mica
 
 /* ============================ NOTIFICATION TOAST ============================ */
 .toast-note{
   display:flex; gap:12px; align-items:flex-start; padding:14px; border-radius:var(--radius-md);
-<<<<<<< HEAD
   border:1px solid var(--line); background:var(--surface); margin-bottom:10px;
 }
 
-=======
-  border:1px solid var(--line); background:var(--white); margin-bottom:10px;
-}
->>>>>>> origin/mica
 .toast-note .dot-ic{ width:8px; height:8px; border-radius:50%; background:var(--yellow); margin-top:6px; flex-shrink:0; }
 .toast-note.alert .dot-ic{ background:var(--red); }
 .toast-note small{ color:var(--text-muted); }

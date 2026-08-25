@@ -28,9 +28,8 @@
   --radius-md: 12px;
   --radius-lg: 20px;
   --shadow-card: 0 1px 2px rgba(22,24,28,.04), 0 8px 24px rgba(22,24,28,.06);
-<<<<<<< HEAD
 
- /* ---- theme surfaces ----
+  /* ---- theme surfaces ----
      Everything above is the fixed JAC Liner brand palette (used for
      always-dark elements like the sidebar, flap-board, tabbar — those
      never flip). These three are what actually flip between light/dark:
@@ -61,33 +60,16 @@
   --text-muted: #9498A3;
   --shadow-card: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.55);
 }
-:root[data-theme="dark"]{
-  --bg:         #101114;
-  --surface:    #1B1D22;
-  --ink:        #ECEDEF;
-  --line:       rgba(255,255,255,.1);
-  --text-muted: #9498A3;
-  --shadow-card: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.55);
-=======
->>>>>>> origin/mica
-}
 
 *,*::before,*::after{ box-sizing:border-box; }
 html,body{ height:100%; }
 body{
   margin:0;
-<<<<<<< HEAD
   background:var(--bg);
   color:var(--ink);
   font-family:var(--font-body);
   -webkit-font-smoothing:antialiased;
   transition:background .15s ease, color .15s ease;
-=======
-  background:var(--paper);
-  color:var(--black);
-  font-family:var(--font-body);
-  -webkit-font-smoothing:antialiased;
->>>>>>> origin/mica
 }
 a{ color:inherit; text-decoration:none; }
 button{ font-family:inherit; cursor:pointer; }
@@ -105,28 +87,17 @@ img{ max-width:100%; display:block; }
 .btn-primary{ background:var(--red); color:var(--white); }
 .btn-primary:hover{ filter:brightness(1.08); }
 .btn-dark{ background:var(--black); color:var(--white); }
-<<<<<<< HEAD
 .btn-outline{ background:transparent; border-color:var(--line); color:var(--ink); }
 .btn-outline:hover{ border-color:var(--ink); }
-.btn-outline{ background:transparent; border-color:var(--line); color:var(--ink); }
-.btn-outline:hover{ border-color:var(--ink); }
-=======
-.btn-outline{ background:transparent; border-color:var(--line); color:var(--black); }
-.btn-outline:hover{ border-color:var(--black); }
 .btn-block{ width:100%; }
 .btn-lg{ padding:14px 26px; font-size:15px; }
->>>>>>> origin/mica
 
 /* ============================ FORMS ============================ */
 .field{ display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
 .field label{ font-size:12px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:.04em; }
 .field input, .field select{
   padding:11px 12px; border:1px solid var(--line); border-radius:var(--radius-sm);
-<<<<<<< HEAD
-   font-family:inherit; font-size:14px; background:var(--surface); color:var(--ink);
-=======
-  font-family:inherit; font-size:14px; background:var(--white);
->>>>>>> origin/mica
+  font-family:inherit; font-size:14px; background:var(--surface); color:var(--ink);
 }
 .field input:focus, .field select:focus{ border-color:var(--red); }
 .field-row{ display:flex; gap:12px; }
@@ -138,11 +109,7 @@ img{ max-width:100%; display:block; }
 .fare-table{ width:100%; border-collapse:collapse; font-size:13.5px; }
 .fare-table th{
   text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.06em;
-<<<<<<< HEAD
   color:var(--text-muted); padding:10px 12px; border-bottom:2px solid var(--ink);
-=======
-  color:var(--text-muted); padding:10px 12px; border-bottom:2px solid var(--black);
->>>>>>> origin/mica
 }
 .fare-table td{ padding:12px; border-bottom:1px solid var(--line); }
 .fare-table tr:last-child td{ border-bottom:none; }
@@ -184,17 +151,11 @@ img{ max-width:100%; display:block; }
   display:flex; align-items:center; justify-content:center;
   color:var(--text-muted); cursor:pointer;
 }
-<<<<<<< HEAD
 .password-toggle:hover{ color:var(--ink); }
-=======
-.password-toggle:hover{ color:var(--black); }
->>>>>>> origin/mica
 .password-toggle svg{ width:18px; height:18px; stroke:currentColor; display:block; }
 .password-toggle .icon-eye-off{ display:none; }
 .password-toggle.showing .icon-eye{ display:none; }
 .password-toggle.showing .icon-eye-off{ display:block; }
-
-<<<<<<< HEAD
 
 /* ============================ THEME TOGGLE ============================ */
 /* #theme-toggle reuses .icon-btn's circular chrome (defined in layout.css
@@ -208,18 +169,19 @@ img{ max-width:100%; display:block; }
 :root[data-theme="dark"] .theme-toggle .icon-sun{ display:none; }
 :root[data-theme="dark"] .theme-toggle .icon-moon{ display:block; }
 
-/* Standalone variant for pages with no topbar (login/signup) — floats
-   the same toggle in the corner instead. */
-.theme-toggle.floating{
-  position:fixed; top:16px; right:16px; z-index:20;
-width:38px; height:38px; border-radius:50%;
+/* Self-contained circular chrome for pages that don't load layout.css
+   (landing homepage, login/signup) so .icon-btn's styles aren't available.
+   .standalone sits inline wherever it's placed (e.g. the landing header
+   nav); .floating additionally pins it to a corner (auth pages, which have
+   no header to place it in). */
+.theme-toggle.standalone{
+  width:38px; height:38px; border-radius:50%;
   display:flex; align-items:center; justify-content:center;
-  border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer;
+  border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; flex-shrink:0;
 }
-.theme-toggle.floating svg{ width:19px; height:19px; stroke:currentColor; display:block; }
+.theme-toggle.standalone svg{ width:19px; height:19px; stroke:currentColor; display:block; }
+.theme-toggle.floating{ position:fixed; top:16px; right:16px; z-index:20; }
 
-=======
->>>>>>> origin/mica
 /* ============================ RESPONSIVE ============================ */
 /* .btn / .field live here in base.css and are used on every page,
    including the app-shell-free login.html/signup.html — so their 44px
